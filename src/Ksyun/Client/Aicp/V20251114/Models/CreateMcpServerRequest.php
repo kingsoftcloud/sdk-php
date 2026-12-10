@@ -35,6 +35,10 @@ class CreateMcpServerRequest extends BaseModel
         "HttpApiConfig" => null,
          /**String**/
         "McpType" => null,
+         /**String**/
+        "AccessType" => null,
+         /**Object**/
+        "NetworkConfig" => null,
     ];
 
 
@@ -144,6 +148,20 @@ class CreateMcpServerRequest extends BaseModel
                 $this->RequestParams["McpType"] = $param["McpType"] ? "true" : "false";
             } else {
                 $this->RequestParams["McpType"] = $param["McpType"];
+            }
+        }
+        if (array_key_exists("AccessType",$param) and $param["AccessType"] !== null) {
+            if(is_bool($param["AccessType"])){
+                $this->RequestParams["AccessType"] = $param["AccessType"] ? "true" : "false";
+            } else {
+                $this->RequestParams["AccessType"] = $param["AccessType"];
+            }
+        }
+        if (array_key_exists("NetworkConfig",$param) and $param["NetworkConfig"] !== null) {
+            if(is_bool($param["NetworkConfig"])){
+                $this->RequestParams["NetworkConfig"] = $param["NetworkConfig"] ? "true" : "false";
+            } else {
+                $this->RequestParams["NetworkConfig"] = $param["NetworkConfig"];
             }
         }
 

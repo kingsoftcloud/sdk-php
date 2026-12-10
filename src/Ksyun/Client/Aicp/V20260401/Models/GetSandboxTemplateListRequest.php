@@ -15,6 +15,8 @@ class GetSandboxTemplateListRequest extends BaseModel
         "PageNum" => null,
          /**Int**/
         "PageSize" => null,
+         /**String**/
+        "RuntimeBackend" => null,
     ];
 
 
@@ -54,6 +56,13 @@ class GetSandboxTemplateListRequest extends BaseModel
                 $this->RequestParams["PageSize"] = $param["PageSize"] ? "true" : "false";
             } else {
                 $this->RequestParams["PageSize"] = $param["PageSize"];
+            }
+        }
+        if (array_key_exists("RuntimeBackend",$param) and $param["RuntimeBackend"] !== null) {
+            if(is_bool($param["RuntimeBackend"])){
+                $this->RequestParams["RuntimeBackend"] = $param["RuntimeBackend"] ? "true" : "false";
+            } else {
+                $this->RequestParams["RuntimeBackend"] = $param["RuntimeBackend"];
             }
         }
 

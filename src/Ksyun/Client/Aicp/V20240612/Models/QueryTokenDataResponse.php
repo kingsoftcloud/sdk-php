@@ -68,6 +68,12 @@ class QueryTokenDataResponse extends BaseModel
          /** 总的1小时缓存写入量**/
          public  $SumTotalCreationCache1hToken;
 
+         /** 总的30分支缓存写入**/
+         public  $SumTotalCreationCache30mToken;
+
+         /** 总的12小时缓存写入**/
+         public  $SumTotalCreationCache12hToken;
+
          public function __construct()
          {
 
@@ -140,6 +146,12 @@ class QueryTokenDataResponse extends BaseModel
             }
             if (array_key_exists("SumTotalCreationCache1hToken",$param) and $param["SumTotalCreationCache1hToken"] !== null) {
                 $this->SumTotalCreationCache1hToken = $param["SumTotalCreationCache1hToken"];
+            }
+            if (array_key_exists("SumTotalCreationCache30mToken",$param) and $param["SumTotalCreationCache30mToken"] !== null) {
+                $this->SumTotalCreationCache30mToken = $param["SumTotalCreationCache30mToken"];
+            }
+            if (array_key_exists("SumTotalCreationCache12hToken",$param) and $param["SumTotalCreationCache12hToken"] !== null) {
+                $this->SumTotalCreationCache12hToken = $param["SumTotalCreationCache12hToken"];
             }
 
         }

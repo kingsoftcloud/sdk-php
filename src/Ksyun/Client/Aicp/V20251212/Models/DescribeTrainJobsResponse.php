@@ -20,6 +20,9 @@ class DescribeTrainJobsResponse extends BaseModel
          /**Object 训练任务的信息**/
          public  $TrainJobSet;
 
+         /** 故障处理配置**/
+         public  $SelfHealingConfigs;
+
          public function __construct()
          {
 
@@ -44,6 +47,9 @@ class DescribeTrainJobsResponse extends BaseModel
             }
             if (array_key_exists("TrainJobSet",$param) and $param["TrainJobSet"] !== null) {
                 $this->TrainJobSet = $param["TrainJobSet"];
+            }
+            if (array_key_exists("SelfHealingConfigs",$param) and $param["SelfHealingConfigs"] !== null) {
+                $this->SelfHealingConfigs = $param["SelfHealingConfigs"];
             }
 
         }

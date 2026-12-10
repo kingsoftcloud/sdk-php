@@ -10,7 +10,7 @@ class ModifyAccessGroupMemberRoleRequest extends BaseModel
          /**String**/
         "AccessGroupId" => null,
          /**String**/
-        "UserId" => null,
+        "KsyunUserId" => null,
          /**String**/
         "Permission" => null,
     ];
@@ -18,7 +18,7 @@ class ModifyAccessGroupMemberRoleRequest extends BaseModel
 
     public function __construct(HttpOptions $httpOptions)
     {
-        $httpOptions->setHeaderContentType("application/x-www-form-urlencoded");
+        $httpOptions->setHeaderContentType("application/json");
     }
 
     public function setParams($param = [])
@@ -33,11 +33,11 @@ class ModifyAccessGroupMemberRoleRequest extends BaseModel
                 $this->RequestParams["AccessGroupId"] = $param["AccessGroupId"];
             }
         }
-        if (array_key_exists("UserId",$param) and $param["UserId"] !== null) {
-            if(is_bool($param["UserId"])){
-                $this->RequestParams["UserId"] = $param["UserId"] ? "true" : "false";
+        if (array_key_exists("KsyunUserId",$param) and $param["KsyunUserId"] !== null) {
+            if(is_bool($param["KsyunUserId"])){
+                $this->RequestParams["KsyunUserId"] = $param["KsyunUserId"] ? "true" : "false";
             } else {
-                $this->RequestParams["UserId"] = $param["UserId"];
+                $this->RequestParams["KsyunUserId"] = $param["KsyunUserId"];
             }
         }
         if (array_key_exists("Permission",$param) and $param["Permission"] !== null) {

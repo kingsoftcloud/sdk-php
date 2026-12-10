@@ -17,6 +17,8 @@ class DescribeNotebooksRequest extends BaseModel
         "QueueId" => null,
          /**Boolean**/
         "EnableVolume" => null,
+         /**String**/
+        "Scope" => null,
     ];
 
      /**特殊参数类型:Filter**/
@@ -75,6 +77,13 @@ class DescribeNotebooksRequest extends BaseModel
                 $this->RequestParams["EnableVolume"] = $param["EnableVolume"] ? "true" : "false";
             } else {
                 $this->RequestParams["EnableVolume"] = $param["EnableVolume"];
+            }
+        }
+        if (array_key_exists("Scope",$param) and $param["Scope"] !== null) {
+            if(is_bool($param["Scope"])){
+                $this->RequestParams["Scope"] = $param["Scope"] ? "true" : "false";
+            } else {
+                $this->RequestParams["Scope"] = $param["Scope"];
             }
         }
 

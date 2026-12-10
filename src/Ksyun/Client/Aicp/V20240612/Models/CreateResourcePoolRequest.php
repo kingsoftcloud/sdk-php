@@ -37,6 +37,8 @@ class CreateResourcePoolRequest extends BaseModel
         "ProjectId" => null,
          /**Int**/
         "VolumeQuota" => null,
+         /**String**/
+        "KceVersion" => null,
     ];
 
 
@@ -153,6 +155,13 @@ class CreateResourcePoolRequest extends BaseModel
                 $this->RequestParams["VolumeQuota"] = $param["VolumeQuota"] ? "true" : "false";
             } else {
                 $this->RequestParams["VolumeQuota"] = $param["VolumeQuota"];
+            }
+        }
+        if (array_key_exists("KceVersion",$param) and $param["KceVersion"] !== null) {
+            if(is_bool($param["KceVersion"])){
+                $this->RequestParams["KceVersion"] = $param["KceVersion"] ? "true" : "false";
+            } else {
+                $this->RequestParams["KceVersion"] = $param["KceVersion"];
             }
         }
 

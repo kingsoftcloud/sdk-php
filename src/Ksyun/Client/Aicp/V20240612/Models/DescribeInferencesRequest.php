@@ -7,6 +7,8 @@ use Ksyun\Common\Http\HttpOptions;
 class DescribeInferencesRequest extends BaseModel
 {
     public $RequestParams = [
+         /**String**/
+        "Scope" => null,
          /**Int**/
         "PageSize" => null,
          /**Int**/
@@ -35,6 +37,13 @@ class DescribeInferencesRequest extends BaseModel
         if (array_key_exists("Filter",$param) and $param["Filter"] !== null) {
             $res = $this->formatFilterParams("Filter",$param["Filter"]);
             $this->_unserialize("Filter",$res);
+        }
+        if (array_key_exists("Scope",$param) and $param["Scope"] !== null) {
+            if(is_bool($param["Scope"])){
+                $this->RequestParams["Scope"] = $param["Scope"] ? "true" : "false";
+            } else {
+                $this->RequestParams["Scope"] = $param["Scope"];
+            }
         }
         if (array_key_exists("PageSize",$param) and $param["PageSize"] !== null) {
             if(is_bool($param["PageSize"])){

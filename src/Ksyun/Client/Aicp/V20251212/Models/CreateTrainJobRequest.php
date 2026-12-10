@@ -21,8 +21,6 @@ class CreateTrainJobRequest extends BaseModel
         "Framework" => null,
          /**String**/
         "AccessType" => null,
-         /**Boolean**/
-        "SelfHealing" => null,
          /**Long**/
         "MaxRuntimeHour" => null,
          /**Boolean**/
@@ -47,6 +45,10 @@ class CreateTrainJobRequest extends BaseModel
         "UseIdleResource" => null,
          /**Boolean**/
         "EnableRDMADepsCheck" => null,
+         /**Boolean**/
+        "SelfHealing" => null,
+         /**Object**/
+        "SelfHealingConfigs" => null,
     ];
 
 
@@ -107,13 +109,6 @@ class CreateTrainJobRequest extends BaseModel
                 $this->RequestParams["AccessType"] = $param["AccessType"] ? "true" : "false";
             } else {
                 $this->RequestParams["AccessType"] = $param["AccessType"];
-            }
-        }
-        if (array_key_exists("SelfHealing",$param) and $param["SelfHealing"] !== null) {
-            if(is_bool($param["SelfHealing"])){
-                $this->RequestParams["SelfHealing"] = $param["SelfHealing"] ? "true" : "false";
-            } else {
-                $this->RequestParams["SelfHealing"] = $param["SelfHealing"];
             }
         }
         if (array_key_exists("MaxRuntimeHour",$param) and $param["MaxRuntimeHour"] !== null) {
@@ -198,6 +193,20 @@ class CreateTrainJobRequest extends BaseModel
                 $this->RequestParams["EnableRDMADepsCheck"] = $param["EnableRDMADepsCheck"] ? "true" : "false";
             } else {
                 $this->RequestParams["EnableRDMADepsCheck"] = $param["EnableRDMADepsCheck"];
+            }
+        }
+        if (array_key_exists("SelfHealing",$param) and $param["SelfHealing"] !== null) {
+            if(is_bool($param["SelfHealing"])){
+                $this->RequestParams["SelfHealing"] = $param["SelfHealing"] ? "true" : "false";
+            } else {
+                $this->RequestParams["SelfHealing"] = $param["SelfHealing"];
+            }
+        }
+        if (array_key_exists("SelfHealingConfigs",$param) and $param["SelfHealingConfigs"] !== null) {
+            if(is_bool($param["SelfHealingConfigs"])){
+                $this->RequestParams["SelfHealingConfigs"] = $param["SelfHealingConfigs"] ? "true" : "false";
+            } else {
+                $this->RequestParams["SelfHealingConfigs"] = $param["SelfHealingConfigs"];
             }
         }
 

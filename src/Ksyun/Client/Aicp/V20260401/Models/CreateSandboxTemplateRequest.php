@@ -47,6 +47,8 @@ class CreateSandboxTemplateRequest extends BaseModel
         "PreheatConfig" => null,
          /**Int**/
         "InstanceQuota" => null,
+         /**String**/
+        "RuntimeBackend" => null,
     ];
 
 
@@ -198,6 +200,13 @@ class CreateSandboxTemplateRequest extends BaseModel
                 $this->RequestParams["InstanceQuota"] = $param["InstanceQuota"] ? "true" : "false";
             } else {
                 $this->RequestParams["InstanceQuota"] = $param["InstanceQuota"];
+            }
+        }
+        if (array_key_exists("RuntimeBackend",$param) and $param["RuntimeBackend"] !== null) {
+            if(is_bool($param["RuntimeBackend"])){
+                $this->RequestParams["RuntimeBackend"] = $param["RuntimeBackend"] ? "true" : "false";
+            } else {
+                $this->RequestParams["RuntimeBackend"] = $param["RuntimeBackend"];
             }
         }
 

@@ -23,6 +23,8 @@ class DescribeTrainJobsRequest extends BaseModel
         "SortKey" => null,
          /**String**/
         "Sort" => null,
+         /**String**/
+        "Scope" => null,
     ];
 
      /**特殊参数类型:Filter**/
@@ -102,6 +104,13 @@ class DescribeTrainJobsRequest extends BaseModel
                 $this->RequestParams["Sort"] = $param["Sort"] ? "true" : "false";
             } else {
                 $this->RequestParams["Sort"] = $param["Sort"];
+            }
+        }
+        if (array_key_exists("Scope",$param) and $param["Scope"] !== null) {
+            if(is_bool($param["Scope"])){
+                $this->RequestParams["Scope"] = $param["Scope"] ? "true" : "false";
+            } else {
+                $this->RequestParams["Scope"] = $param["Scope"];
             }
         }
 
